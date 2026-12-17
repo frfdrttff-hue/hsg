@@ -25,7 +25,7 @@ export const translations = {
     about_title: "حلول رقمية شاملة",
     about_desc: "أبني تطبيقات ويب متكاملة باستخدام أحدث التقنيات، مع التركيز على الأداء، قابلية التوسع، وتجربة المستخدم الممتازة.",
     about_available: "متاح",
-    about_location: "Stoney Creek, ON - Canada",
+    about_location: "خانيونس، غزة — فلسطين",
     about_btn: "لنعمل معاً",
 
     // Services
@@ -59,13 +59,13 @@ export const translations = {
     proj_1_title: "منصـات صنـاع المحتـوى",
     proj_1_desc: "قمت بتصميم وتطوير مجموعة من المنصات الرقمية المخصصة لصناع المحتوى والستريمرز، بهدف توفير مركز متكامل لإدارة الهوية الرقمية وعرض المحتوى في تجربة استخدام حديثة وسريعة.\n\nتشمل هذه المنصات البثوث المباشرة، المقاطع المميزة، الإحصائيات، مجتمعات المتابعين، لوحات المتصدرين، أنظمة الدعم والتبرعات، وصفحات التواصل الاجتماعي، مع التركيز على الأداء العالي، والتصميم المتجاوب.",
     
-    // Project 2
-    proj_2_company: "مؤسسة حلول رقمية",
-    proj_2_subtitle: "حلول رقمية شاملة",
-    proj_2_badgeLeft: "B2B",
-    proj_2_badgeRight: "2025",
-    proj_2_title: "دليـلك",
-    proj_2_desc: "منصة متكاملة تستهدف الشركات لتقديم حلول أعمال ورقمية متطورة. عملت على تطوير النظام بالكامل من الصفر، بما في ذلك لوحات التحكم الإدارية وأنظمة إدارة العملاء.\n\nتم التركيز على الأمان العالي، وسرعة معالجة البيانات، وتقديم تقارير دقيقة ومفصلة للإدارة، مما أسهم في تحسين كفاءة العمليات التشغيلية للشركات المتعاقدة.",
+    // Project 2 — أرض اللغة
+    proj_2_company: "أرض اللغة",
+    proj_2_subtitle: "منصة تعليم اللغة العربية",
+    proj_2_badgeLeft: "EdTech",
+    proj_2_badgeRight: "2026",
+    proj_2_title: "أرض اللغة",
+    proj_2_desc: "منصة تعليمية عربية متكاملة لإدارة وتعلّم اللغة العربية، تغطي المنهاج الفلسطيني للصفوف من السابع حتى الحادي عشر (أدبي وعلمي للصف الحادي عشر)، مع انطلاق المنهاج الخليجي قريبًا.\n\n• برنامج تأسيس متكامل من 10 مستويات يضم 124 درسًا.\n• بوابة الطالب: وحدات ودروس، برنامج تأسيس، اختبارات، واجبات، مهام الدفتر، ملخصات وأوراق عمل، إعلانات، ملف شخصي عبر QR، أدوات دراسة، وتحفيز مستمر.\n• لوحة المعلم والإدارة: إدارة المنهج والاختبارات بتوليد ذكاء اصطناعي، واجبات، دفاتر، ملخصات، إعلانات، طلاب وتقارير، كتب وإعدادات، رسائل وتحفيز، تحضير إداري وتوقيعات واعتماد، ودور المراقب.\n• تسجيل سهل عبر البريد الإلكتروني أو حساب Google.",
     
     // Project 3
     proj_3_company: "مؤسسة دينية",
@@ -90,6 +90,14 @@ export const translations = {
     proj_5_badgeRight: "2026",
     proj_5_title: "محمصة بدر الدين",
     proj_5_desc: "منصة رقمية متكاملة لإدارة وعرض فروع محمصة بدر الدين. قمت بتصميم وتطوير الموقع الرسمي لـ محمصة بدر الدين بهدف توفير تجربة رقمية حديثة تسهل على العملاء استكشاف الفروع، والتواصل المباشر، والوصول السريع إلى معلومات المنتجات والخدمات. تم تصميم الموقع بواجهة احترافية تعكس هوية العلامة التجارية مع التركيز على البساطة وسهولة الاستخدام.\n\nيتضمن الموقع نظامًا ذكيًا لإدارة الفروع، حيث يمكن للمستخدم التنقل بين الفروع المختلفة وعرض أوقات العمل، وأرقام التواصل، وروابط واتساب، والموقع الجغرافي التفاعلي عبر الخرائط. كما تم تحسين تجربة المستخدم لتوفير وصول سريع للمعلومات المهمة من أي جهاز.\n\nتم تطوير الموقع مع الاهتمام بالأداء العالي وسرعة التحميل والتوافق الكامل مع الهواتف الذكية والأجهزة اللوحية وأجهزة الكمبيوتر، بالإضافة إلى تحسين محركات البحث (SEO) لضمان ظهور أفضل للعملاء المحتملين.",
+
+    // Project 6 — iCG1 ARENA
+    proj_6_company: "iCG1 ARENA",
+    proj_6_subtitle: "منصة ألعاب تفاعلية للبثوث المباشرة",
+    proj_6_badgeLeft: "Gaming",
+    proj_6_badgeRight: "2026",
+    proj_6_title: "iCG1 ARENA",
+    proj_6_desc: "منصة الألعاب التفاعلية الحصرية لبثوث iCG1 على منصة Kick.com، تضم أكثر من 25 لعبة تفاعلية يلعبها الستريمر مباشرة مع المشاهدين عبر الشات لرفع مستوى التفاعل وتحويل البث إلى تجربة جماعية لا تُنسى.\n\nألعاب جماعية مرتبطة مباشرة بالبث المباشر والشات، ضمن تجربة استخدام سريعة ومتجاوبة بالكامل على جميع الأجهزة.",
 
     // Experience
     exp_section_title: "المسار المهني",
@@ -187,7 +195,7 @@ export const translations = {
     contact_success: "تم إرسال رسالتك بنجاح!",
     contact_error: "حدث خطأ أثناء الإرسال، حاول مرة أخرى.",
     contact_location: "الموقع",
-    contact_location_desc: "201 Lormont BLVD, Stoney Creek ON<br/>Canada - Postal Code: L8J 0K1",
+    contact_location_desc: "خانيونس، غزة<br/>فلسطين",
     contact_whatsapp: "واتساب",
     contact_whatsapp_desc: "متاح للرد السريع على استفساراتك.",
     contact_whatsapp_btn: "تواصل الآن",
@@ -268,7 +276,7 @@ export const translations = {
     about_title: "COMPREHENSIVE DIGITAL SOLUTIONS",
     about_desc: "I build complete web applications using the latest technologies, focusing on performance, scalability, and excellent user experience.",
     about_available: "Available",
-    about_location: "Stoney Creek, ON - Canada",
+    about_location: "Khan Younis, Gaza — Palestine",
     about_btn: "Let's Work Together",
 
     // Services
@@ -302,13 +310,13 @@ export const translations = {
     proj_1_title: "Creators Platforms",
     proj_1_desc: "Designed and developed a suite of digital platforms tailored for content creators and streamers, aiming to provide an all-in-one hub for digital identity management and content display in a modern, blazing-fast user experience.\n\nThese platforms feature live streams, highlights, analytics, follower communities, leaderboards, support & donation systems, and social links, all with a strong focus on high performance and responsive design.",
     
-    // Project 2
-    proj_2_company: "Digital Solutions Corp",
-    proj_2_subtitle: "Comprehensive Digital Solutions",
-    proj_2_badgeLeft: "B2B",
-    proj_2_badgeRight: "2025",
-    proj_2_title: "Dalilek",
-    proj_2_desc: "An integrated B2B platform targeting companies to provide advanced business and digital solutions. I developed the entire system from scratch, including administrative dashboards and CRM systems.\n\nThe focus was on high security, fast data processing, and delivering accurate, detailed management reports, which contributed to improving the operational efficiency of contracting companies.",
+    // Project 2 — Arad Al-Lughah
+    proj_2_company: "Arad Al-Lughah",
+    proj_2_subtitle: "Arabic Language Learning Platform",
+    proj_2_badgeLeft: "EdTech",
+    proj_2_badgeRight: "2026",
+    proj_2_title: "Arad Al-Lughah",
+    proj_2_desc: "A complete Arabic e-learning platform for managing and learning Arabic, covering the Palestinian curriculum for grades 7–11 (literary and scientific tracks for 11th grade), with the Gulf curriculum launching soon.\n\n• A foundation program of 10 levels with 124 lessons.\n• Student portal: units & lessons, foundation program, tests, homework, notebook tasks, summaries & worksheets, announcements, QR profile, study tools, and motivation.\n• Teacher & admin dashboard: curriculum and test management with AI generation, homework, notebooks, summaries, announcements, students & reports, books & settings, messages & motivation, administrative preparation, signatures & approvals, and an observer role.\n• Easy sign-up via email or Google.",
     
     // Project 3
     proj_3_company: "Religious Foundation",
@@ -333,6 +341,14 @@ export const translations = {
     proj_5_badgeRight: "2026",
     proj_5_title: "Badr Alden Roastery",
     proj_5_desc: "An integrated digital platform for managing and displaying the branches of Badr Alden Roastery. I designed and developed the official website to provide a modern digital experience that helps customers explore branches, communicate directly, and quickly access product and service information. The website features a professional interface that reflects the brand identity with a focus on simplicity and ease of use.\n\nIt includes a smart branch management system where users can navigate between different branches, view working hours, contact numbers, WhatsApp links, and an interactive geographic location through maps. User experience was also optimized to provide quick access to important information from any device.\n\nDevelopment focused on high performance, fast loading, and full compatibility with smartphones, tablets, and desktops, along with SEO optimization to ensure better visibility for potential customers.",
+
+    // Project 6 — iCG1 ARENA
+    proj_6_company: "iCG1 ARENA",
+    proj_6_subtitle: "Interactive Games for Live Streams",
+    proj_6_badgeLeft: "Gaming",
+    proj_6_badgeRight: "2026",
+    proj_6_title: "iCG1 ARENA",
+    proj_6_desc: "An exclusive interactive games platform built for iCG1 streams on Kick.com, featuring 25+ interactive games that the streamer plays live with viewers through chat to boost engagement and turn every stream into an unforgettable shared experience.\n\nCommunity games tied directly to the live stream and chat, wrapped in a fast, fully responsive experience across all devices.",
 
     // Experience
     exp_section_title: "CAREER PATH",
@@ -430,7 +446,7 @@ export const translations = {
     contact_success: "Message sent successfully!",
     contact_error: "An error occurred, please try again.",
     contact_location: "Location",
-    contact_location_desc: "201 Lormont BLVD, Stoney Creek ON<br/>Canada - Postal Code: L8J 0K1",
+    contact_location_desc: "Khan Younis, Gaza<br/>Palestine",
     contact_whatsapp: "WhatsApp",
     contact_whatsapp_desc: "Available for quick responses.",
     contact_whatsapp_btn: "Message Now",

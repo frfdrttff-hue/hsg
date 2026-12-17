@@ -1,113 +1,81 @@
-import { motion, useInView } from "framer-motion";
-import { useEffect, useState, useRef } from "react";
-import { Briefcase, Rocket, Cpu, Headphones } from "lucide-react";
+import { Briefcase, Cpu, Headphones, Rocket } from "lucide-react";
 import { useLanguage } from "../contexts/LanguageContext";
-
-function Counter({ from, to, duration, prefix = "", suffix = "" }: { from: number, to: number, duration: number, prefix?: string, suffix?: string }) {
-  const [count, setCount] = useState(from);
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true });
-
-  useEffect(() => {
-    if (inView) {
-      let start: number | null = null;
-      const step = (timestamp: number) => {
-        if (!start) start = timestamp;
-        const progress = Math.min((timestamp - start) / (duration * 1000), 1);
-        setCount(Math.floor(progress * (to - from) + from));
-        if (progress < 1) {
-          window.requestAnimationFrame(step);
-        }
-      };
-      window.requestAnimationFrame(step);
-    }
-  }, [inView, from, to, duration]);
-
-  return <span ref={ref}>{prefix}{count.toLocaleString()}{suffix}</span>;
-}
+import { Counter, Reveal } from "./design/Primitives";
 
 export default function Stats() {
-  const { t, lang } = useLanguage();
-  
+  const { t } = useLanguage();
+
   const stats = [
     {
-      num: { from: 0, to: 5, duration: 1.5, prefix: "+", suffix: "" },
-      title: t('stats_1_title'),
-      subtitle: t('stats_1_subtitle'),
-      icon: <Briefcase className="w-6 h-6" />
+      num: { to: 5, prefix: "+" },
+      title: t("stats_1_title"),
+      subtitle: t("stats_1_subtitle"),
+      icon: Briefcase,
     },
     {
-      num: { from: 0, to: 20, duration: 2, prefix: "+", suffix: "" },
-      title: t('stats_2_title'),
-      subtitle: t('stats_2_subtitle'),
-      icon: <Rocket className="w-6 h-6" />
+      num: { to: 20, prefix: "+" },
+      title: t("stats_2_title"),
+      subtitle: t("stats_2_subtitle"),
+      icon: Rocket,
     },
     {
-      num: { from: 0, to: 30, duration: 2, prefix: "+", suffix: "" },
-      title: t('stats_3_title'),
-      subtitle: t('stats_3_subtitle'),
-      icon: <Cpu className="w-6 h-6" />
+      num: { to: 30, prefix: "+" },
+      title: t("stats_3_title"),
+      subtitle: t("stats_3_subtitle"),
+      icon: Cpu,
     },
     {
-      num: { from: 0, to: 24, duration: 1.5, prefix: "", suffix: "/7" },
-      title: t('stats_4_title'),
-      subtitle: t('stats_4_subtitle'),
-      icon: <Headphones className="w-6 h-6" />
-    }
+      num: { to: 24, prefix: "", suffix: "/7" },
+      title: t("stats_4_title"),
+      subtitle: t("stats_4_subtitle"),
+      icon: Headphones,
+    },
   ];
 
   return (
-    <section className="py-24 px-4 relative overflow-hidden">
-      {/* Dotted Background Grid */}
-      <div className="absolute inset-0 z-0 bg-[radial-gradient(circle_at_center,_#ffffff15_1px,_transparent_1px)] bg-[length:30px_30px] opacity-40 pointer-events-none"></div>
-      
-      <div className="max-w-[65rem] mx-auto relative z-10">
-        <motion.h2
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="text-4xl md:text-5xl font-bold text-center text-white mb-16 leading-relaxed uppercase"
-          style={lang === 'ar' ? { fontFamily: "'ThmanyahSerifDisplay', sans-serif" } : {}}
-        >
-          {t('stats_title')}
-        </motion.h2>
+    <section className="relative overflow-hidden px-4 py-16 md:py-24">
+      <div
+        aria-hidden
+        className="pointer-events-none absolute left-1/2 top-1/2 h-[26rem] w-[52rem] max-w-full -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#00E5A0]/[0.07] blur-[120px]"
+      />
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
-          {stats.map((stat, idx) => (
-            <motion.div
-              key={idx}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-50px" }}
-              transition={{ delay: idx * 0.15, duration: 0.6 }}
-              className="relative group rounded-3xl overflow-hidden p-[1px]"
-            >
-              {/* Static faint border */}
-              <div className="absolute inset-0 bg-[#00E5A0]/15 rounded-3xl"></div>
-              
-              {/* Animated rotating border (Double Beams, Reversed, Extremely Slow, Softer) */}
-              <div className="absolute inset-[-150%] bg-[conic-gradient(from_0deg,transparent_0_25%,#00E5A0_50%,transparent_50%_75%,#00E5A0_100%)] animate-[spin_20s_linear_infinite_reverse] opacity-50 group-hover:opacity-100 transition-opacity duration-1000 blur-[3px]"></div>
+      <div className="relative mx-auto max-w-6xl">
+        <Reveal>
+          <h2 className="mx-auto mb-10 max-w-3xl text-center text-3xl font-black leading-tight text-white md:mb-14 md:text-5xl">
+            {t("stats_title")}
+          </h2>
+        </Reveal>
 
-              {/* Card Content */}
-              <div className="relative bg-[#0a0a0a] rounded-3xl py-12 px-4 h-full flex flex-col items-center text-center">
-                <div className="w-14 h-14 rounded-full border border-[#00E5A0]/60 text-[#00E5A0] flex items-center justify-center mb-8 group-hover:scale-110 transition-transform duration-700 relative">
-                  {stat.icon}
-                </div>
-                
-                <div 
-                  className="text-4xl md:text-5xl font-bold text-[#e0ffe5] mb-6"
-                  style={lang === 'ar' ? { fontFamily: "'ThmanyahSerifDisplay', sans-serif" } : {}}
-                  dir="ltr"
+        <Reveal delay={0.1}>
+          <div className="surface overflow-hidden rounded-[2rem] p-2 md:p-3">
+            <div className="grid grid-cols-2 gap-px overflow-hidden rounded-[1.5rem] bg-white/[0.07] lg:grid-cols-4">
+              {stats.map((stat, idx) => (
+                <div
+                  key={idx}
+                  className="group relative flex flex-col items-center bg-[#070c0b] px-3 py-9 text-center transition-colors duration-500 hover:bg-[#09110f] md:px-5 md:py-11"
                 >
-                  <Counter {...stat.num} />
+                  <span className="absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-[#00E5A0]/60 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+
+                  <div className="relative mb-6 flex h-14 w-14 items-center justify-center rounded-2xl border border-[#00E5A0]/25 bg-[#00E5A0]/[0.07] text-[#00E5A0] transition-all duration-500 group-hover:scale-110 group-hover:bg-[#00E5A0] group-hover:text-[#03110c] group-hover:shadow-[0_0_34px_-6px_rgba(0,229,160,0.75)]">
+                    <stat.icon className="h-6 w-6" />
+                  </div>
+
+                  <div
+                    className="text-gradient-mint font-display text-4xl font-black leading-none md:text-5xl"
+                    dir="ltr"
+                  >
+                    <Counter to={stat.num.to} prefix={stat.num.prefix} suffix={stat.num.suffix ?? ""} duration={1.8} />
+                  </div>
+
+                  <h4 className="mt-5 text-base font-bold text-white md:text-lg">{stat.title}</h4>
+                  <p className="mt-2 max-w-[190px] text-[11px] leading-relaxed text-white/45 md:text-xs">
+                    {stat.subtitle}
+                  </p>
                 </div>
-                
-                <h4 className="text-lg font-bold text-white mb-2">{stat.title}</h4>
-                <p className="text-xs text-white/50 leading-relaxed max-w-[150px]">{stat.subtitle}</p>
-              </div>
-            </motion.div>
-          ))}
-        </div>
+              ))}
+            </div>
+          </div>
+        </Reveal>
       </div>
     </section>
   );

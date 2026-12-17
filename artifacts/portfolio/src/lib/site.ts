@@ -22,8 +22,8 @@ export const siteConfig = {
   email: "cpshzt@gmail.com",
 
   location: {
-    line1: "201 Lormont BLVD, Stoney Creek ON",
-    line2: "Canada - Postal Code: L8J 0K1",
+    line1: "خانيونس، غزة",
+    line2: "فلسطين",
   },
 
   socials: {

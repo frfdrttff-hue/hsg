@@ -12,23 +12,40 @@ import Certificates from "../components/Certificates";
 import Contact from "../components/Contact";
 import Footer from "../components/Footer";
 import FloatingWidgets from "../components/FloatingWidgets";
+import { CursorGlow, ScrollProgress } from "../components/design/Primitives";
 
 export default function Home() {
   return (
-    <main className="min-h-screen text-foreground overflow-x-hidden relative">
-      <Navbar />
-      <Hero />
-      <SkillsMarquee />
-      <About />
-      <Services />
-      <Methodology />
-      <Projects />
-      <Stats />
-      <Experience />
-      <Clients />
-      <Certificates />
-      <Contact />
-      <Footer />
+    <main className="relative min-h-screen overflow-x-clip text-foreground">
+      <ScrollProgress />
+      <CursorGlow />
+
+      {/* Ambient page backdrop */}
+      <div aria-hidden className="pointer-events-none fixed inset-0 z-0">
+        <div className="absolute inset-0 bg-grid mask-radial opacity-45" />
+        <div className="animate-aurora absolute -top-40 start-[-10%] h-[36rem] w-[36rem] rounded-full bg-[#00E5A0]/[0.08] blur-[120px]" />
+        <div
+          className="animate-aurora absolute top-[45%] end-[-12%] h-[32rem] w-[32rem] rounded-full bg-[#1d8fff]/[0.06] blur-[120px]"
+          style={{ animationDelay: "-6s" }}
+        />
+      </div>
+      <div aria-hidden className="noise-bg pointer-events-none fixed inset-0 z-[55] opacity-[0.035] mix-blend-soft-light" />
+
+      <div className="relative z-10">
+        <Navbar />
+        <Hero />
+        <SkillsMarquee />
+        <About />
+        <Services />
+        <Methodology />
+        <Projects />
+        <Stats />
+        <Experience />
+        <Clients />
+        <Certificates />
+        <Contact />
+        <Footer />
+      </div>
       <FloatingWidgets />
     </main>
   );

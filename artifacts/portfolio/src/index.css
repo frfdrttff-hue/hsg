@@ -167,17 +167,17 @@
 :root {
   --background: 0 0% 3%;
   --foreground: 0 0% 100%;
-  --border: 0 0% 10%;
-  --input: 0 0% 10%;
+  --border: 0 0% 12%;
+  --input: 0 0% 12%;
   --ring: 162 100% 45%;
 
-  --card: 0 0% 7%;
+  --card: 0 0% 6%;
   --card-foreground: 0 0% 100%;
-  --card-border: 0 0% 10%;
+  --card-border: 0 0% 12%;
 
-  --popover: 0 0% 7%;
+  --popover: 0 0% 6%;
   --popover-foreground: 0 0% 100%;
-  --popover-border: 0 0% 10%;
+  --popover-border: 0 0% 12%;
 
   --primary: 162 100% 45%;
   --primary-foreground: 0 0% 3%;
@@ -193,6 +193,11 @@
   --destructive: 0 100% 50%;
   --destructive-foreground: 0 0% 100%;
 
+  --accent-rgb: 0, 229, 160;
+  --accent-soft: #7fffd4;
+  --ink: #050807;
+  --surface: #0a0f0e;
+
   --app-font-sans: 'ThmanyahSans', sans-serif;
   --app-font-display: 'ThmanyahSerifDisplay', sans-serif;
   --app-font-text: 'ThmanyahSerifText', sans-serif;
@@ -202,17 +207,17 @@
 .dark {
   --background: 0 0% 3%;
   --foreground: 0 0% 100%;
-  --border: 0 0% 10%;
-  --input: 0 0% 10%;
+  --border: 0 0% 12%;
+  --input: 0 0% 12%;
   --ring: 162 100% 45%;
 
-  --card: 0 0% 7%;
+  --card: 0 0% 6%;
   --card-foreground: 0 0% 100%;
-  --card-border: 0 0% 10%;
+  --card-border: 0 0% 12%;
 
-  --popover: 0 0% 7%;
+  --popover: 0 0% 6%;
   --popover-foreground: 0 0% 100%;
-  --popover-border: 0 0% 10%;
+  --popover-border: 0 0% 12%;
 
   --primary: 162 100% 45%;
   --primary-foreground: 0 0% 3%;
@@ -232,15 +237,25 @@
   }
   html {
     font-family: 'ThmanyahSans', sans-serif;
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
   }
   body {
     @apply antialiased text-foreground;
-    background: radial-gradient(circle at 10% 10%, #171136 0%, #07070a 50%, #020202 100%);
-    background-color: #020202;
+    background-color: #040706;
+    background-image:
+      radial-gradient(60rem 40rem at 85% -10%, rgba(0, 229, 160, 0.10), transparent 60%),
+      radial-gradient(50rem 36rem at -10% 15%, rgba(0, 160, 255, 0.07), transparent 62%),
+      radial-gradient(70rem 50rem at 50% 110%, rgba(0, 229, 160, 0.06), transparent 65%);
     background-attachment: fixed;
     font-family: 'ThmanyahSans', sans-serif;
     font-weight: 400;
     line-height: 1.7;
+    overflow-x: hidden;
+  }
+  ::selection {
+    background: rgba(0, 229, 160, 0.85);
+    color: #03110c;
   }
 }
 
@@ -273,7 +288,7 @@
 }
 
 .slanted-shadda {
-  font-feature-settings: "ss02" 1; /* Typical for alternate shadda if not default */
+  font-feature-settings: "ss02" 1;
 }
 
 .elongated-letters {
@@ -310,7 +325,266 @@ p {
   font-weight: 400;
 }
 
-/* ── Particle sparkle animation ── */
+/* ── Decorative surfaces ── */
+.glass {
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.058), rgba(255, 255, 255, 0.018));
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.glass-soft {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.surface {
+  background:
+    linear-gradient(160deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.012) 45%, rgba(0, 229, 160, 0.03)),
+    #080d0c;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 24px 70px -30px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.bg-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.bg-grid-mint {
+  background-image:
+    linear-gradient(to right, rgba(0, 229, 160, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 229, 160, 0.08) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+.mask-radial {
+  -webkit-mask-image: radial-gradient(ellipse at center, black 20%, transparent 72%);
+  mask-image: radial-gradient(ellipse at center, black 20%, transparent 72%);
+}
+
+.mask-fade-x {
+  -webkit-mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+  mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+}
+
+.noise-bg {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+.text-stroke {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.22);
+}
+
+.text-stroke-mint {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(0, 229, 160, 0.4);
+}
+
+.text-gradient-mint {
+  background: linear-gradient(105deg, #f2fffa 0%, #00e5a0 48%, #9dffdc 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-gradient-soft {
+  background: linear-gradient(180deg, #ffffff 25%, rgba(255, 255, 255, 0.55) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Mouse-tracking spotlight card */
+.spotlight-card {
+  position: relative;
+  isolation: isolate;
+  transition: border-color 0.4s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.spotlight-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(0, 229, 160, 0.13), transparent 62%);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+  z-index: -1;
+}
+.spotlight-card:hover::before {
+  opacity: 1;
+}
+.spotlight-card:hover {
+  border-color: rgba(0, 229, 160, 0.28);
+}
+
+/* Gradient ring border */
+.glow-border {
+  position: relative;
+  background: linear-gradient(#080d0c, #080d0c) padding-box,
+    linear-gradient(140deg, rgba(0, 229, 160, 0.65), rgba(255, 255, 255, 0.08) 38%, rgba(255, 255, 255, 0.04) 62%, rgba(0, 229, 160, 0.35)) border-box;
+  border: 1px solid transparent;
+}
+
+/* Flagship project cards */
+@property --angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+.project-frame {
+  position: relative;
+  background:
+    linear-gradient(#070c0b, #070c0b) padding-box,
+    linear-gradient(135deg, rgba(0, 229, 160, 0.38), rgba(255, 255, 255, 0.08) 32%, rgba(255, 255, 255, 0.04) 65%, rgba(0, 229, 160, 0.22)) border-box;
+  border: 1px solid transparent;
+  box-shadow: 0 34px 90px -46px rgba(0, 0, 0, 0.95);
+}
+.project-frame::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: conic-gradient(from var(--angle), transparent 0deg 55%, rgba(0, 229, 160, 0.85) 75%, #ffffff 84%, rgba(0, 229, 160, 0.85) 92%, transparent 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.45s ease;
+  animation: project-angle 5.5s linear infinite;
+  pointer-events: none;
+  z-index: 5;
+}
+.project-frame:hover::after {
+  opacity: 1;
+}
+@keyframes project-angle {
+  to {
+    --angle: 360deg;
+  }
+}
+.project-tile {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.project-tile::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(180px circle at var(--mx, 50%) var(--my, 50%), rgba(0, 229, 160, 0.2), transparent 68%);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+.project-tile:hover::before {
+  opacity: 1;
+}
+.project-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.12) 48%, transparent 62%);
+  transform: translateX(-120%);
+  transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+.group:hover .project-sheen::after {
+  transform: translateX(120%);
+}
+
+/* ── Palestine flag map (silhouette from palestine (1).png) ── */
+.palestine-glow {
+  display: inline-flex;
+  filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.45)) drop-shadow(0 0 14px rgba(0, 229, 160, 0.5));
+}
+.palestine-flag {
+  position: relative;
+  display: block;
+  aspect-ratio: 181 / 488;
+  background: linear-gradient(
+    to bottom,
+    #0c1411 0 33.333%,
+    #f4f7f5 33.333% 66.666%,
+    #12a35e 66.666% 100%
+  );
+  -webkit-mask: url("/assets/images/palestine-map-mask.png") center / contain no-repeat;
+  mask: url("/assets/images/palestine-map-mask.png") center / contain no-repeat;
+  isolation: isolate;
+}
+.palestine-flag::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(160deg, #f0443b, #c9241b);
+  clip-path: polygon(0 0, 56% 50%, 0 100%);
+}
+.palestine-flag::after {
+  content: "";
+  position: absolute;
+  inset: -15%;
+  background: linear-gradient(112deg, transparent 34%, rgba(255, 255, 255, 0.42) 48%, transparent 62%);
+  transform: translateX(-130%);
+  animation: palestine-sheen 4.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  mix-blend-mode: soft-light;
+  pointer-events: none;
+}
+.palestine-flag-soft {
+  background: linear-gradient(to bottom, rgba(0, 229, 160, 0.2), rgba(244, 247, 245, 0.95) 50%, rgba(0, 229, 160, 0.85));
+}
+@keyframes palestine-sheen {
+  0%, 52% { transform: translateX(-130%); }
+  88%, 100% { transform: translateX(130%); }
+}
+
+/* Animated sweep button */
+.btn-sheen {
+  position: relative;
+  overflow: hidden;
+}
+.btn-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-120%) skewX(-18deg);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+.btn-sheen:hover::after {
+  transform: translateX(120%) skewX(-18deg);
+}
+
+/* Form fields */
+.field-input {
+  width: 100%;
+  border-radius: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  background: rgba(255, 255, 255, 0.028);
+  padding: 0.9rem 1.1rem;
+  color: #fff;
+  font-family: 'ThmanyahSans', sans-serif;
+  font-size: 0.9rem;
+  transition: border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+  outline: none;
+}
+.field-input::placeholder {
+  color: rgba(255, 255, 255, 0.3);
+}
+.field-input:focus {
+  border-color: rgba(0, 229, 160, 0.6);
+  background: rgba(0, 229, 160, 0.035);
+  box-shadow: 0 0 0 4px rgba(0, 229, 160, 0.09);
+}
+
+/* ── Keyframes ── */
 @keyframes twinkle {
   0%, 100% { opacity: 0; transform: scale(0.4) rotate(0deg); }
   50% { opacity: 1; transform: scale(1) rotate(15deg); }
@@ -320,7 +594,6 @@ p {
   animation: twinkle var(--twinkle-duration, 3s) infinite var(--twinkle-delay, 0s) ease-in-out;
 }
 
-/* ── Marquee animations ── */
 @keyframes marquee {
   0% { transform: translateX(0%); }
   100% { transform: translateX(-50%); }
@@ -332,29 +605,103 @@ p {
 }
 
 .animate-marquee {
-  animation: marquee 35s linear infinite;
+  animation: marquee 38s linear infinite;
   will-change: transform;
 }
 
 .animate-marquee-reverse {
-  animation: marquee-reverse 35s linear infinite;
+  animation: marquee-reverse 38s linear infinite;
   will-change: transform;
+}
+
+.marquee-paused:hover .animate-marquee,
+.marquee-paused:hover .animate-marquee-reverse {
+  animation-play-state: paused;
+}
+
+@keyframes float-y {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+.animate-float {
+  animation: float-y 5s ease-in-out infinite;
+}
+
+@keyframes aurora-drift {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  33% { transform: translate3d(4%, -6%, 0) scale(1.08); }
+  66% { transform: translate3d(-5%, 4%, 0) scale(0.95); }
+}
+
+.animate-aurora {
+  animation: aurora-drift 16s ease-in-out infinite;
+}
+
+@keyframes spin-slow {
+  to { transform: rotate(360deg); }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 26s linear infinite;
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(0.85); opacity: 0.7; }
+  80%, 100% { transform: scale(1.9); opacity: 0; }
+}
+
+.animate-pulse-ring {
+  animation: pulse-ring 2.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@keyframes gradient-pan {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+.animate-gradient-pan {
+  background-size: 200% 200%;
+  animation: gradient-pan 7s ease infinite;
+}
+
+@keyframes scroll-dot {
+  0% { transform: translateY(0); opacity: 0; }
+  30% { opacity: 1; }
+  100% { transform: translateY(18px); opacity: 0; }
+}
+
+.animate-scroll-dot {
+  animation: scroll-dot 1.8s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
 }
 
 /* ── Scrollbar ── */
 ::-webkit-scrollbar {
-  width: 6px;
+  width: 7px;
+  height: 7px;
 }
 ::-webkit-scrollbar-track {
-  background: hsl(var(--background));
+  background: #040706;
 }
 ::-webkit-scrollbar-thumb {
-  background: hsl(var(--border));
-  border-radius: 4px;
+  background: rgba(0, 229, 160, 0.28);
+  border-radius: 999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: hsl(var(--muted));
+  background: rgba(0, 229, 160, 0.55);
 }
 
-html { scroll-behavior: smooth; }
-
+/* ── Accessibility: reduced motion ── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

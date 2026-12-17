@@ -1,230 +1,193 @@
-import { motion } from "framer-motion";
-import { MapPin, Calendar, ArrowLeft } from "lucide-react";
-import { FaReact, FaNodeJs, FaGitAlt } from "react-icons/fa";
-import { SiTypescript, SiNextdotjs, SiMongodb, SiFirebase, SiTailwindcss, SiSocketdotio, SiExpress, SiJsonwebtokens, SiVercel, SiFigma } from "react-icons/si";
+import { ArrowLeft, Calendar, MapPin, Sparkles } from "lucide-react";
+import { FaGitAlt, FaNodeJs, FaReact } from "react-icons/fa";
+import {
+  SiExpress,
+  SiFirebase,
+  SiFigma,
+  SiJsonwebtokens,
+  SiMongodb,
+  SiNextdotjs,
+  SiSocketdotio,
+  SiTailwindcss,
+  SiTypescript,
+  SiVercel,
+} from "react-icons/si";
 import { useLanguage } from "../contexts/LanguageContext";
+import { Reveal, SectionHeading } from "./design/Primitives";
 
 export default function Experience() {
   const { t, lang } = useLanguage();
+
   const experiences = [
     {
-      company: t('exp_1_company'),
-      role: t('exp_1_title'),
-      subtitle: t('exp_1_company'),
-      location: t('exp_remote'),
-      period: t('exp_1_date'),
-      type: t('exp_fulltime'),
-      badge: t('exp_current'),
-      desc: t('exp_1_desc'),
-      bullets: [
-        t('exp_1_ach1'),
-        t('exp_1_ach2'),
-        t('exp_1_ach3'),
-        t('exp_1_ach4'),
-      ],
+      company: t("exp_1_company"),
+      role: t("exp_1_title"),
+      location: t("exp_remote"),
+      period: t("exp_1_date"),
+      type: t("exp_fulltime"),
+      badge: t("exp_current"),
+      desc: t("exp_1_desc"),
+      bullets: [t("exp_1_ach1"), t("exp_1_ach2"), t("exp_1_ach3"), t("exp_1_ach4")],
       tools: [
-        { label: "React", icon: <FaReact className="text-[#61DAFB] text-lg" /> },
-        { label: "TypeScript", icon: <SiTypescript className="text-[#3178C6] text-lg" /> },
-        { label: "Node.js", icon: <FaNodeJs className="text-[#339933] text-lg" /> },
-        { label: "Express", icon: <SiExpress className="text-gray-700 text-lg" /> },
-        { label: "MongoDB", icon: <SiMongodb className="text-[#47A248] text-lg" /> },
-        { label: "Socket.IO", icon: <SiSocketdotio className="text-black text-lg" /> },
-        { label: "Tailwind", icon: <SiTailwindcss className="text-[#06B6D4] text-lg" /> },
-        { label: "JWT", icon: <SiJsonwebtokens className="text-pink-500 text-lg" /> },
-        { label: "Git", icon: <FaGitAlt className="text-[#F05032] text-lg" /> },
-        { label: "Vercel", icon: <SiVercel className="text-black text-lg" /> }
+        { label: "React", icon: <FaReact className="text-base text-[#61DAFB]" /> },
+        { label: "TypeScript", icon: <SiTypescript className="text-base text-[#3178C6]" /> },
+        { label: "Node.js", icon: <FaNodeJs className="text-base text-[#5FA04E]" /> },
+        { label: "Express", icon: <SiExpress className="text-base text-white" /> },
+        { label: "MongoDB", icon: <SiMongodb className="text-base text-[#47A248]" /> },
+        { label: "Socket.IO", icon: <SiSocketdotio className="text-base text-white" /> },
+        { label: "Tailwind", icon: <SiTailwindcss className="text-base text-[#38BDF8]" /> },
+        { label: "JWT", icon: <SiJsonwebtokens className="text-base text-[#EC4899]" /> },
+        { label: "Git", icon: <FaGitAlt className="text-base text-[#F05032]" /> },
+        { label: "Vercel", icon: <SiVercel className="text-base text-white" /> },
       ],
-      bg: "bg-white",
-      textColor: "text-black",
-      pillBg: "bg-black/5 text-black/70",
-      typePillBg: "bg-black/10 text-black/70",
-      badgeBg: "bg-[#00E5A0] text-black",
-      buttonBg: "bg-[#00E5A0] text-black",
-      isRight: true
     },
     {
-      company: t('exp_2_company'),
-      role: t('exp_2_title'),
-      subtitle: t('exp_2_company'),
-      location: t('exp_remote'),
-      period: t('exp_2_date'),
-      type: t('exp_freelance'),
-      desc: t('exp_2_desc'),
-      bullets: [
-        t('exp_2_ach1'),
-        t('exp_2_ach2'),
-        t('exp_2_ach3'),
-        t('exp_2_ach4'),
-      ],
+      company: t("exp_2_company"),
+      role: t("exp_2_title"),
+      location: t("exp_remote"),
+      period: t("exp_2_date"),
+      type: t("exp_freelance"),
+      badge: "",
+      desc: t("exp_2_desc"),
+      bullets: [t("exp_2_ach1"), t("exp_2_ach2"), t("exp_2_ach3"), t("exp_2_ach4")],
       tools: [
-        { label: "React", icon: <FaReact className="text-[#61DAFB] text-lg" /> },
-        { label: "Next.js", icon: <SiNextdotjs className="text-black text-lg" /> },
-        { label: "TypeScript", icon: <SiTypescript className="text-[#3178C6] text-lg" /> },
-        { label: "Tailwind", icon: <SiTailwindcss className="text-[#06B6D4] text-lg" /> },
-        { label: "Node.js", icon: <FaNodeJs className="text-[#339933] text-lg" /> },
-        { label: "MongoDB", icon: <SiMongodb className="text-[#47A248] text-lg" /> },
-        { label: "Firebase", icon: <SiFirebase className="text-[#FFCA28] text-lg" /> },
-        { label: "Git", icon: <FaGitAlt className="text-[#F05032] text-lg" /> }
+        { label: "React", icon: <FaReact className="text-base text-[#61DAFB]" /> },
+        { label: "Next.js", icon: <SiNextdotjs className="text-base text-white" /> },
+        { label: "TypeScript", icon: <SiTypescript className="text-base text-[#3178C6]" /> },
+        { label: "Tailwind", icon: <SiTailwindcss className="text-base text-[#38BDF8]" /> },
+        { label: "Node.js", icon: <FaNodeJs className="text-base text-[#5FA04E]" /> },
+        { label: "MongoDB", icon: <SiMongodb className="text-base text-[#47A248]" /> },
+        { label: "Firebase", icon: <SiFirebase className="text-base text-[#FFCA28]" /> },
+        { label: "Git", icon: <FaGitAlt className="text-base text-[#F05032]" /> },
       ],
-      bg: "bg-[#4FF0A7]",
-      textColor: "text-black",
-      pillBg: "bg-white/80 text-black",
-      typePillBg: "bg-black/10 text-black/70",
-      buttonBg: "bg-white text-black",
-      isRight: false
     },
     {
-      company: t('exp_3_company'),
-      role: t('exp_3_title'),
-      subtitle: t('exp_3_company'),
-      location: t('exp_3_company'),
-      period: t('exp_3_date'),
-      type: t('exp_contract'),
-      desc: t('exp_3_desc'),
-      bullets: [
-        t('exp_3_ach1'),
-        t('exp_3_ach2'),
-        t('exp_3_ach3'),
-        t('exp_3_ach4'),
-      ],
+      company: t("exp_3_company"),
+      role: t("exp_3_title"),
+      location: t("exp_3_company"),
+      period: t("exp_3_date"),
+      type: t("exp_contract"),
+      badge: "",
+      desc: t("exp_3_desc"),
+      bullets: [t("exp_3_ach1"), t("exp_3_ach2"), t("exp_3_ach3"), t("exp_3_ach4")],
       tools: [
-        { label: "React", icon: <FaReact className="text-[#61DAFB] text-lg" /> },
-        { label: "TypeScript", icon: <SiTypescript className="text-[#3178C6] text-lg" /> },
-        { label: "Tailwind", icon: <SiTailwindcss className="text-[#06B6D4] text-lg" /> },
-        { label: "SEO", icon: <span className="font-bold text-gray-800">SEO</span> },
-        { label: "Figma", icon: <SiFigma className="text-purple-500 text-lg" /> }
+        { label: "React", icon: <FaReact className="text-base text-[#61DAFB]" /> },
+        { label: "TypeScript", icon: <SiTypescript className="text-base text-[#3178C6]" /> },
+        { label: "Tailwind", icon: <SiTailwindcss className="text-base text-[#38BDF8]" /> },
+        { label: "SEO", icon: <span className="font-sans text-[10px] font-black text-[#00E5A0]">SEO</span> },
+        { label: "Figma", icon: <SiFigma className="text-base text-[#A78BFA]" /> },
       ],
-      bg: "bg-white",
-      textColor: "text-black",
-      pillBg: "bg-black/5 text-black/70",
-      typePillBg: "bg-black/10 text-black/70",
-      buttonBg: "bg-[#00E5A0] text-black",
-      isRight: true
-    }
+    },
   ];
 
   return (
-    <section id="experience" className="py-24 px-4 overflow-hidden">
-      <div className="max-w-5xl mx-auto">
-        
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="text-center mb-20"
-        >
-          <span className="text-[#00E5A0] font-bold tracking-wider text-sm mb-3 inline-block uppercase">{t('exp_section_title')}</span>
-          <h2 
-            className="text-3xl md:text-4xl font-bold text-white leading-tight uppercase"
-          >
-            {t('exp_title')}
-          </h2>
-        </motion.div>
+    <section id="experience" className="relative overflow-hidden px-4 py-24 md:py-32">
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -end-32 top-1/4 h-[26rem] w-[26rem] rounded-full bg-[#00E5A0]/[0.06] blur-[130px]"
+      />
 
-        <div className="relative">
-          {/* Vertical Center Line */}
-          <div className="absolute right-[20px] md:right-[50%] top-0 bottom-0 w-[2px] bg-[#00E5A0] md:translate-x-1/2 z-0"></div>
+      <div className="relative mx-auto max-w-5xl">
+        <SectionHeading
+          eyebrow={t("exp_section_title")}
+          title={t("exp_title")}
+          description={
+            lang === "ar"
+              ? "مسار من الخبرة العملية في بناء المنتجات الرقمية من الصفر حتى الإطلاق."
+              : "A track record of building digital products from zero to launch."
+          }
+        />
 
-          <div className="flex flex-col gap-10 relative z-10">
+        <div className="relative mt-14 md:mt-16">
+          {/* Timeline rail */}
+          <div className="absolute inset-y-0 start-[15px] w-px bg-gradient-to-b from-[#00E5A0]/70 via-white/10 to-transparent md:start-[19px]" />
+
+          <div className="flex flex-col gap-6">
             {experiences.map((exp, idx) => (
-              <motion.div 
-                key={idx}
-                initial={{ opacity: 0, y: 40 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-100px" }}
-                transition={{ duration: 0.7, ease: "easeOut" }}
-                className={`flex flex-col md:flex-row w-full relative ${!exp.isRight ? 'md:flex-row-reverse' : ''}`}
-              >
-                {/* Timeline Circle */}
-                <div className="absolute right-[14px] md:right-[50%] md:translate-x-1/2 top-8 w-3 h-3 rounded-full border-[2px] border-[#00E5A0] bg-[#0d0d0d] z-20"></div>
+              <Reveal key={idx} delay={idx * 0.06} y={34}>
+                <div className="relative ps-11 md:ps-16">
+                  {/* Node */}
+                  <span className="absolute start-[7px] top-9 flex h-[18px] w-[18px] items-center justify-center rounded-full border-2 border-[#00E5A0] bg-[#050807] shadow-[0_0_18px_rgba(0,229,160,0.55)] md:start-[11px]">
+                    <span className={`h-1.5 w-1.5 rounded-full bg-[#00E5A0] ${idx === 0 ? "animate-pulse" : ""}`} />
+                  </span>
 
-                {/* Card Container */}
-                <div className={`w-full md:w-1/2 pl-0 md:pl-0 pt-0 ${exp.isRight ? (lang === 'ar' ? 'pr-12 md:pr-0 md:pl-10' : 'pl-12 md:pl-0 md:pr-10') : (lang === 'ar' ? 'pr-12 md:pr-10 md:pl-0' : 'pl-12 md:pl-10 md:pr-0')}`}>
-                  
-                  <div className={`${exp.bg} ${exp.textColor} p-6 md:p-8 rounded-3xl shadow-2xl`}>
-                    
-                    {/* Header Row */}
-                    <div className="flex flex-wrap justify-between items-center mb-5 gap-3">
-                      <div className="flex items-center gap-2">
-                        <span className={`px-3 py-1 rounded-full text-[10px] md:text-xs font-bold ${exp.typePillBg}`}>
-                          {exp.type}
+                  <div className="surface group rounded-[1.9rem] p-6 transition-all duration-500 hover:border-[#00E5A0]/25 md:p-8">
+                    {/* Header */}
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="rounded-full border border-[#00E5A0]/25 bg-[#00E5A0]/10 px-3 py-1 font-sans text-[11px] font-bold text-[#00E5A0]">
+                        {exp.type}
+                      </span>
+                      {exp.badge && (
+                        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#00E5A0] px-3 py-1 font-sans text-[11px] font-black text-[#03110c]">
+                          <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#03110c]" />
+                          {exp.badge}
                         </span>
-                        {exp.badge && (
-                          <span className={`px-3 py-1 rounded-full text-[10px] md:text-xs font-bold ${exp.badgeBg} animate-pulse`}>
-                            {exp.badge}
-                          </span>
-                        )}
+                      )}
+                      <span className="ms-auto flex items-center gap-1.5 rounded-full border border-white/[0.08] bg-white/[0.03] px-3 py-1 font-sans text-[11px] font-bold text-white/60">
+                        <Calendar className="h-3 w-3 text-[#00E5A0]" />
+                        {exp.period}
+                      </span>
+                    </div>
+
+                    <div className="mt-5 flex items-start justify-between gap-4">
+                      <div>
+                        <h3 className="text-2xl font-black leading-snug text-white md:text-[1.85rem]">
+                          {exp.role}
+                        </h3>
+                        <p className="mt-1.5 font-sans text-sm font-bold text-white/50">{exp.company}</p>
                       </div>
-                      <p className="font-bold text-xs opacity-70 tracking-wide">{exp.company}</p>
-                    </div>
-
-                    {/* Title */}
-                    <h3 
-                      className={`text-2xl md:text-3xl font-bold mb-2 ${lang === 'ar' ? 'text-right' : 'text-left'}`}
-                      style={lang === 'ar' ? { fontFamily: "'ThmanyahSerifDisplay', sans-serif" } : {}}
-                    >
-                      {exp.role}
-                    </h3>
-
-                    {/* Subtitle */}
-                    {exp.subtitle && (
-                      <p className={`text-[11px] md:text-xs font-medium opacity-60 mb-5 ${lang === 'ar' ? 'text-right' : 'text-left'}`}>{exp.subtitle}</p>
-                    )}
-
-                    {/* Info Pills */}
-                    <div className="flex flex-wrap items-center justify-start gap-2 mb-6">
-                      <span className={`flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] md:text-xs font-bold ${exp.pillBg}`}>
-                        <Calendar className="w-3 h-3" /> {exp.period}
-                      </span>
-                      <span className={`flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] md:text-xs font-bold ${exp.pillBg}`}>
-                        <MapPin className="w-3 h-3" /> {exp.location}
+                      <span className="hidden font-display text-5xl font-black leading-none text-white/[0.06] transition-colors duration-500 group-hover:text-[#00E5A0]/20 sm:block" dir="ltr">
+                        {String(idx + 1).padStart(2, "0")}
                       </span>
                     </div>
 
-                    {/* Description */}
-                    <p className={`text-[11px] md:text-xs leading-relaxed mb-5 font-medium opacity-90 ${lang === 'ar' ? 'text-right' : 'text-left'}`}>
-                      {exp.desc}
+                    <p className="mt-1.5 flex items-center gap-1.5 font-sans text-[11.5px] text-white/35">
+                      <MapPin className="h-3 w-3" />
+                      {exp.location}
                     </p>
 
-                    {/* Bullets */}
-                    <ul className="space-y-2.5 mb-8">
+                    <p className="mt-4 text-sm leading-relaxed text-white/55">{exp.desc}</p>
+
+                    <ul className="mt-5 grid gap-2.5 sm:grid-cols-2">
                       {exp.bullets.map((bullet, bIdx) => (
-                        <li key={bIdx} className={`flex items-start gap-2 text-[10px] md:text-xs font-medium opacity-85 ${lang === 'ar' ? 'text-right' : 'text-left'}`}>
-                          <span className="mt-0.5 flex-shrink-0 text-[#00E5A0] text-sm leading-none">✦</span>
-                          <span className="leading-relaxed">{bullet}</span>
+                        <li key={bIdx} className="flex items-start gap-2.5 text-[13px] leading-relaxed text-white/70">
+                          <Sparkles className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#00E5A0]" />
+                          <span>{bullet}</span>
                         </li>
                       ))}
                     </ul>
 
-                    {/* Footer: Tools & Button */}
-                    <div className="flex flex-wrap items-center justify-between gap-4 pt-6 border-t border-black/10">
-                      <div className="flex flex-wrap gap-3">
+                    <div className="mt-7 flex flex-wrap items-center justify-between gap-4 border-t border-white/[0.06] pt-5">
+                      <div className="flex flex-wrap gap-2">
                         {exp.tools.map((tool, tIdx) => (
-                          <div key={tIdx} className="flex flex-col items-center gap-1 cursor-default group">
-                            <div className="w-6 h-6 md:w-7 md:h-7 bg-white/50 rounded-md flex items-center justify-center group-hover:-translate-y-1 transition-transform">
-                              {tool.icon}
-                            </div>
-                            <span className="text-[7px] md:text-[8px] font-bold opacity-60 uppercase">{tool.label}</span>
+                          <div
+                            key={tIdx}
+                            title={tool.label}
+                            className="flex items-center gap-1.5 rounded-xl border border-white/[0.07] bg-white/[0.03] px-2.5 py-1.5 transition-all duration-300 hover:-translate-y-0.5 hover:border-[#00E5A0]/25"
+                          >
+                            {tool.icon}
+                            <span className="font-sans text-[10px] font-bold text-white/55">{tool.label}</span>
                           </div>
                         ))}
                       </div>
-                      
-                      <a href="#contact" className={`flex items-center gap-1.5 px-4 py-2 rounded-full text-[10px] md:text-xs font-bold shadow-md hover:scale-105 transition-transform ${exp.buttonBg}`}>
-                        {t('exp_talk')} <ArrowLeft className="w-3 h-3" style={{ transform: lang === 'en' ? 'rotate(180deg)' : 'none' }} />
+
+                      <a
+                        href="#contact"
+                        className="group/link inline-flex items-center gap-1.5 rounded-full bg-[#00E5A0]/10 px-4 py-2 font-sans text-[11.5px] font-black text-[#00E5A0] transition-all duration-300 hover:bg-[#00E5A0] hover:text-[#03110c]"
+                      >
+                        {t("exp_talk")}
+                        <ArrowLeft
+                          className="h-3.5 w-3.5 transition-transform duration-300 group-hover/link:-translate-x-0.5"
+                          style={{ transform: lang === "en" ? "rotate(180deg)" : undefined }}
+                        />
                       </a>
                     </div>
-
                   </div>
                 </div>
-
-                {/* Empty Half for Desktop Layout */}
-                <div className="hidden md:block md:w-1/2"></div>
-                
-              </motion.div>
+              </Reveal>
             ))}
           </div>
         </div>
-
       </div>
     </section>
   );
