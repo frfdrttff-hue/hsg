@@ -1,9 +1,10 @@
-import { useEffect } from "react";
+import { lazy, Suspense, useEffect } from "react";
 import Lenis from "lenis";
 import { Route, Switch, useLocation } from "wouter";
 import { Toaster } from "@/components/ui/toaster";
 import Home from "./pages/Home";
-import Admin from "./pages/Admin";
+
+const Admin = lazy(() => import("./pages/Admin"));
 
 function App() {
   const [location] = useLocation();
@@ -46,7 +47,19 @@ function App() {
   return (
     <>
       <Switch>
-        <Route path="/admin" component={Admin} />
+        <Route path="/admin">
+          {(params) => (
+            <Suspense
+              fallback={
+                <div className="min-h-screen flex items-center justify-center">
+                  <div className="h-7 w-7 animate-spin rounded-full border-2 border-[#4FF0A7]/30 border-t-[#4FF0A7]" />
+                </div>
+              }
+            >
+              <Admin {...params} />
+            </Suspense>
+          )}
+        </Route>
         <Route component={Home} />
       </Switch>
       <Toaster />

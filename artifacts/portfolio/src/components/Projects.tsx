@@ -980,7 +980,7 @@ export default function Projects() {
         tags: ar
           ? ["القرآن الكريم", "مواقيت الصلاة", "يعمل على جميع الأجهزة"]
           : ["Quran Platform", "Islamic Services", "Cross Platform"],
-        img: "/assets/images/nooralislam.png",
+        img: "/assets/images/nooralislam.webp",
         logo: (
           <img
             src="/assets/images/nooralislam_logo.webp"
@@ -1012,7 +1012,7 @@ export default function Projects() {
         tags: ar
           ? ["موقع طبي", "تجربة مستخدم", "تحسين محركات البحث"]
           : ["Medical Website", "Healthcare Platform", "SEO Optimized"],
-        img: "/assets/images/ziad_abu_daqa.png",
+        img: "/assets/images/ziad_abu_daqa.webp",
         logo: <FaClinicMedical className="h-5 w-5 text-[#38BDF8]" />,
         button: { text: t("projects_view_btn"), link: "https://dr-ziyad.vercel.app/" },
         tools: [
@@ -1040,7 +1040,7 @@ export default function Projects() {
         tags: ar
           ? ["موقع أعمال", "إدارة الفروع", "تجربة العملاء"]
           : ["Business Website", "Branch Management", "Customer Experience"],
-        img: "/assets/images/badr_roastery.png",
+        img: "/assets/images/badr_roastery.webp",
         logo: <FaCoffee className="h-5 w-5 text-[#E0A45E]" />,
         button: { text: t("projects_view_btn"), link: "https://badr-alden.vercel.app/" },
         tools: [
