@@ -22,13 +22,6 @@ export default function Home() {
 
       {/* Ambient page backdrop */}
       <div aria-hidden className="pointer-events-none fixed inset-0 z-0">
-        <div
-          className="absolute inset-0"
-          style={{
-            backgroundImage:
-              "radial-gradient(60rem 40rem at 85% -10%, rgba(0, 229, 160, 0.10), transparent 60%), radial-gradient(50rem 36rem at -10% 15%, rgba(0, 160, 255, 0.07), transparent 62%), radial-gradient(70rem 50rem at 50% 110%, rgba(0, 229, 160, 0.06), transparent 65%)",
-          }}
-        />
         <div className="absolute inset-0 bg-grid mask-radial opacity-45" />
         <div className="animate-aurora absolute -top-40 start-[-10%] h-[36rem] w-[36rem] rounded-full bg-[#00E5A0]/[0.08] blur-[120px]" />
         <div

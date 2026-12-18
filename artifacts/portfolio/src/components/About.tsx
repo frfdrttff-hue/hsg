@@ -137,8 +137,6 @@ export default function About() {
                   <img
                     src="/assets/images/headshot.webp"
                     alt={t("hero_title").replace(".", "")}
-                    loading="lazy"
-                    decoding="async"
                     className="h-full w-full scale-[1.02] object-cover object-top transition-transform duration-[1.2s] ease-out hover:scale-110"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#040807] via-[#040807]/25 to-transparent" />

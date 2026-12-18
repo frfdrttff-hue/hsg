@@ -13,43 +13,21 @@ export default function Navbar() {
   const { lang, toggleLanguage, t } = useLanguage();
 
   useEffect(() => {
-    let offsets: { id: string; top: number }[] = [];
-    const measure = () => {
-      offsets = SECTION_IDS.map((id) => {
-        const el = document.getElementById(id);
-        return { id, top: el ? el.offsetTop : Number.POSITIVE_INFINITY };
-      });
-    };
-
-    let ticking = false;
     const handleScroll = () => {
-      if (ticking) return;
-      ticking = true;
-      requestAnimationFrame(() => {
-        ticking = false;
-        const y = window.scrollY;
-        setScrolled(y > 40);
-        let current = "";
-        for (let i = offsets.length - 1; i >= 0; i--) {
-          if (y >= offsets[i].top - 220) {
-            current = offsets[i].id;
-            break;
-          }
+      setScrolled(window.scrollY > 40);
+      const sections = [...SECTION_IDS].reverse();
+      for (const section of sections) {
+        const el = document.getElementById(section);
+        if (el && window.scrollY >= el.offsetTop - 220) {
+          setActive(section);
+          break;
         }
-        setActive(y < 200 ? "" : current);
-      });
+      }
+      if (window.scrollY < 200) setActive("");
     };
-
-    measure();
     handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
-    window.addEventListener("resize", measure, { passive: true });
-    window.addEventListener("load", measure);
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-      window.removeEventListener("resize", measure);
-      window.removeEventListener("load", measure);
-    };
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   useEffect(() => {

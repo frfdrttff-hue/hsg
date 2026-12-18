@@ -6,11 +6,12 @@ import { useLanguage } from "../contexts/LanguageContext";
 import { EASE } from "./design/Primitives";
 
 const wordVariants: Variants = {
-  hidden: { opacity: 0, y: "0.6em", rotateX: -40 },
+  hidden: { opacity: 0, y: "0.6em", rotateX: -40, filter: "blur(8px)" },
   show: {
     opacity: 1,
     y: "0em",
     rotateX: 0,
+    filter: "blur(0px)",
     transition: { duration: 0.75, ease: EASE },
   },
 };
